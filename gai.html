@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恩施文化序列互动学习游戏</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(0, 15, 46, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            margin: 20px 0;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 30, 60, 0.7);
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            color: #ffd700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #e0f7fa;
+        }
+        
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        @media (min-width: 768px) {
+            .game-area {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #4fc3f7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .image-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .image-item {
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            aspect-ratio: 4/3;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-item.selected {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 200, 255, 0.8);
+            border: 3px solid #00bcd4;
+        }
+        
+        .image-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .image-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 5px;
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            background: #555;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        .btn-primary:not(:disabled):hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
+        }
+        
+        .btn-reset {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 75, 43, 0.4);
+        }
+        
+        .btn-reset:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 75, 43, 0.6);
+        }
+        
+        .sequence-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            min-height: 320px; /* 扩大序列区域高度 */
+            background: rgba(0, 20, 40, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .sequence-item {
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        .sequence-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .sequence-ellipsis {
+            font-size: 2rem;
+            color: #ffd700;
+            margin: 0 10px;
+        }
+        
+        .number-card {
+            width: 150px;
+            height: 200px;
+            perspective: 1000px;
+            margin: 20px auto;
+            cursor: pointer;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .number-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            font-size: 5rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.4);
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            transform: rotateY(180deg);
+            padding: 15px;
+            flex-direction: column;
+        }
+        
+        .card-back img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .card-back .btn {
+            padding: 5px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #4fc3f7;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .step-number {
+            background: #4fc3f7;
+            color: #01579b;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .game-info {
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #b2ebf2;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #b2ebf2;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+        
+        .progress-container {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .counter {
+            display: inline-block;
+            background: #ff4081;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+        
+        .empty-state {
+            color: #aaa;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 10px;
+        }
+        
+        .status-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .sequence-info {
+            text-align: center;
+            margin-bottom: 10px;
+            padding: 5px;
+            background: rgba(0, 50, 100, 0.3);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-landmark"></i> 恩施文化序列互动学习游戏</h1>
+            <p class="subtitle">通过趣味序列游戏探索恩施土家族苗族自治州的文化遗产与历史景点，在游戏中学习数学序列概念与地方文化知识</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="game-area">
+            <div class="section">
+                <div class="status-bar">
+                    <div class="status-item">已选: <span id="selected-count">0</span>/9</div>
+                    <div class="status-item">状态: <span id="game-status">准备中</span></div>
+                </div>
+                
+                <h2 class="section-title"><i class="fas fa-images"></i> 图片选择区域</h2>
+                <p>请选择3-9张恩施文化图片（点击选中/取消）：</p>
+                
+                <div class="image-selection" id="image-selection">
+                    <!-- 图片通过JS动态生成 -->
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="generate-sequence" disabled>
+                        <i class="fas fa-cogs"></i> 生成序列
+                    </button>
+                    <button class="btn btn-reset" id="reset-btn">
+                        <i class="fas fa-redo"></i> 重置游戏
+                    </button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i> 序列展示区域</h2>
+                <div class="sequence-info">
+                    <p>序列长度: <span id="sequence-length">89</span> 个位置 | 
+                    图片数量: <span id="image-count">0</span> | 
+                    每组重复次数: <span id="repetition-count">0</span></p>
+                </div>
+                
+                <div class="sequence-container" id="sequence-container">
+                    <p class="empty-state">请选择至少3张图片并点击"生成序列"按钮</p>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="draw-number" disabled>
+                        <i class="fas fa-dice"></i> 抽取数字
+                    </button>
+                </div>
+                
+                <div class="number-card" id="number-card" style="display: none;">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <span>?</span>
+                        </div>
+                        <div class="card-back">
+                            <img id="result-image" src="" alt="结果图片">
+                            <p id="result-name"></p>
+                            <button class="btn btn-primary" id="learn-more">
+                                <i class="fas fa-book"></i> 了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> 游戏说明与规则：</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>从10张恩施文化图片中选择3-9张（点击图片可选中/取消）</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>点击"生成序列"按钮，系统将按选择顺序创建89个位置的序列</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>点击"抽取数字"按钮，系统随机显示4-89之间的数字卡片</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>点击数字卡片，显示序列中该位置对应的恩施文化图片</div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <div>点击"了解更多"按钮，查看该文化景点的详细介绍</div>
+            </div>
+        </div>
+        
+        <div class="game-info">
+            <p>本游戏结合了数学序列概念与恩施土家族苗族自治州的文化遗产知识，通过互动方式帮助学生理解序列排列规律，同时了解恩施地区丰富的历史文化和自然景观。游戏包含恩施土司城、大峡谷、腾龙洞等10个著名文化景点。</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>恩施文化序列互动学习游戏 &copy; 2023 | 设计用于教育目的</p>
+    </footer>
+    
+    <script>
+        // 恩施文化图片数据（使用Excel中的真实URL）
+        const cultureData = [
+            { id: 1, name: "屏山峡谷", img: "https://s21.ax1x.com/2025/08/09/pVaqYJH.jpg", link: "https://baike.baidu.com/item/屏山峡谷" },
+            { id: 2, name: "恩施土司城", img: "https://s21.ax1x.com/2025/08/09/pVaq8oD.jpg", link: "https://baike.baidu.com/item/恩施土司城" },
+            { id: 3, name: "宣恩夜景", img: "https://s21.ax1x.com/2025/08/09/pVaqJFe.jpg", link: "https://baike.baidu.com/item/宣恩县" },
+            { id: 4, name: "土家女儿城", img: "https://s21.ax1x.com/2025/08/09/pVaqzTO.jpg", link: "https://baike.baidu.com/item/恩施土家女儿城" },
+            { id: 5, name: "利川腾龙洞", img: "https://s21.ax1x.com/2025/08/09/pVaLpkD.jpg", link: "https://baike.baidu.com/item/腾龙洞" },
+            { id: 6, name: "恩施大峡谷", img: "https://s21.ax1x.com/2025/08/09/pVaqaQI.jpg", link: "https://baike.baidu.com/item/恩施大峡谷" },
+            { id: 7, name: "彭家寨吊脚楼", img: "https://s21.ax1x.com/2025/08/09/pVaqtWd.jpg", link: "https://baike.baidu.com/item/彭家寨" },
+            { id: 8, name: "恩施地心谷", img: "https://s21.ax1x.com/2025/08/09/pVaqUSA.jpg", link: "https://baike.baidu.com/item/恩施地心谷景区" },
+            { id: 9, name: "张富清先进事迹陈列馆", img: "https://s21.ax1x.com/2025/08/09/pVaqwOP.jpg", link: "https://baike.baidu.com/item/张富清" },
+            { id: 10, name: "忠堡大捷烈士陵园", img: "https://s21.ax1x.com/2025/08/09/pVaqdyt.jpg", link: "https://baike.baidu.com/item/忠堡大捷" }
+        ];
+        
+        // 游戏状态
+        const gameState = {
+            selectedImages: [],
+            sequence: [],
+            currentNumber: null,
+            repetitionCount: 0
+        };
+        
+        // DOM 元素
+        const imageSelection = document.getElementById('image-selection');
+        const sequenceContainer = document.getElementById('sequence-container');
+        const generateSequenceBtn = document.getElementById('generate-sequence');
+        const drawNumberBtn = document.getElementById('draw-number');
+        const resetBtn = document.getElementById('reset-btn');
+        const numberCard = document.getElementById('number-card');
+        const selectedCount = document.getElementById('selected-count');
+        const gameStatus = document.getElementById('game-status');
+        const progressBar = document.getElementById('progress-bar');
+        const resultImage = document.getElementById('result-image');
+        const resultName = document.getElementById('result-name');
+        const learnMoreBtn = document.getElementById('learn-more');
+        const imageCount = document.getElementById('image-count');
+        const repetitionCount = document.getElementById('repetition-count');
+        
+        // 初始化图片选择区域
+        function initImageSelection() {
+            cultureData.forEach(item => {
+                const imageItem = document.createElement('div');
+                imageItem.className = 'image-item';
+                imageItem.dataset.id = item.id;
+                imageItem.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22100%22 viewBox=%220 0 150 100%22%3E%3Crect fill=%22%23333%22 width=%22150%22 height=%22100%22/%3E%3Ctext fill=%22%23fff%22 font-family=%22Arial%22 font-size=%2210%22 x=%2275%22 y=%2250%22 text-anchor=%22middle%22%3E${item.name}%3C/text%3E%3C/svg%3E'">
+                    <div class="image-name">${item.name}</div>
+                `;
+                
+                imageItem.addEventListener('click', () => toggleImageSelection(item.id));
+                imageSelection.appendChild(imageItem);
+            });
+        }
+        
+        // 切换图片选择状态
+        function toggleImageSelection(id) {
+            const index = gameState.selectedImages.indexOf(id);
+            const imageItem = document.querySelector(`.image-item[data-id="${id}"]`);
+            
+            if (index === -1) {
+                // 最多选择9张
+                if (gameState.selectedImages.length >= 9) {
+                    alert('最多只能选择9张图片');
+                    return;
+                }
+                gameState.selectedImages.push(id);
+                imageItem.classList.add('selected');
+                gameStatus.textContent = "选择中";
+            } else {
+                gameState.selectedImages.splice(index, 1);
+                imageItem.classList.remove('selected');
+                if (gameState.selectedImages.length === 0) {
+                    gameStatus.textContent = "准备中";
+                }
+            }
+            
+            // 更新选中计数
+            selectedCount.textContent = gameState.selectedImages.length;
+            
+            // 更新进度条
+            progressBar.style.width = `${(gameState.selectedImages.length / 9) * 100}%`;
+            
+            // 更新按钮状态
+            generateSequenceBtn.disabled = gameState.selectedImages.length < 3;
+        }
+        
+        // 生成序列
+        function generateSequence() {
+            if (gameState.selectedImages.length < 3) return;
+            
+            // 清空序列容器
+            sequenceContainer.innerHTML = '';
+            
+            // 创建序列（89个位置）
+            gameState.sequence = [];
+            const length = gameState.selectedImages.length;
+            
+            // 计算每组重复次数（向上取整）
+            gameState.repetitionCount = Math.ceil(89 / length);
+            
+            // 更新信息显示
+            imageCount.textContent = length;
+            repetitionCount.textContent = gameState.repetitionCount;
+            
+            for (let i = 0; i < 89; i++) {
+                gameState.sequence.push(gameState.selectedImages[i % length]);
+            }
+            
+            // 显示序列（显示前四组）
+            // 第一组
+            for (let i = 0; i < length; i++) {
+                const itemId = gameState.sequence[i];
+                const itemData = cultureData.find(item => item.id === itemId);
+                addSequenceItem(itemData, i+1);
+            }
+            
+            // 第二组
+            for (let i = length; i < length * 2; i++) {
+                const itemId = gameState.sequence[i];
+                const itemData = cultureData.find(item => item.id === itemId);
+                addSequenceItem(itemData, i+1);
+            }
+            
+            // 第三组
+            for (let i = length * 2; i < length * 3; i++) {
+                const itemId = gameState.sequence[i];
+                const itemData = cultureData.find(item => item.id === itemId);
+                addSequenceItem(itemData, i+1);
+            }
+            
+            // 第四组
+            for (let i = length * 3; i < length * 4; i++) {
+                const itemId = gameState.sequence[i];
+                const itemData = cultureData.find(item => item.id === itemId);
+                addSequenceItem(itemData, i+1);
+            }
+            
+            // 添加省略号
+            const ellipsis = document.createElement('div');
+            ellipsis.className = 'sequence-ellipsis';
+            ellipsis.textContent = '...';
+            sequenceContainer.appendChild(ellipsis);
+            
+            // 更新游戏状态
+            gameStatus.textContent = "序列已生成";
+            
+            // 启用抽取数字按钮
+            drawNumberBtn.disabled = false;
+        }
+        
+        // 添加序列项到容器
+        function addSequenceItem(itemData, position) {
+            const seqItem = document.createElement('div');
+            seqItem.className = 'sequence-item';
+            seqItem.title = `${itemData.name} (位置: ${position})`;
+            seqItem.innerHTML = `
+                <img src="${itemData.img}" alt="${itemData.name}" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2260%22 viewBox=%220 0 80 60%22%3E%3Crect fill=%22%23333%22 width=%2280%22 height=%2260%22/%3E%3Ctext fill=%22%23fff%22 font-family=%22Arial%22 font-size=%226%22 x=%2240%22 y=%2230%22 text-anchor=%22middle%22%3E${itemData.name.substring(0,4)}%3C/text%3E%3C/svg%3E'">
+                <div class="image-name">${itemData.name.substring(0,4)}</div>
+            `;
+            sequenceContainer.appendChild(seqItem);
+        }
+        
+        // 抽取数字（确保商是一位数且有余数）
+        function drawNumber() {
+            const n = gameState.selectedImages.length;
+            let validNumber = false;
+            let randomNum;
+            
+            // 确保商是一位数且有余数
+            while (!validNumber) {
+                // 随机生成4-89之间的数字
+                randomNum = Math.floor(Math.random() * 86) + 4;
+                
+                // 计算商和余数
+                const quotient = Math.floor(randomNum / n);
+                const remainder = randomNum % n;
+                
+                // 检查商是否为一位数（0-9）且有余数
+                if (quotient >= 0 && quotient <= 9 && remainder !== 0) {
+                    validNumber = true;
+                }
+            }
+            
+            gameState.currentNumber = randomNum;
+            
+            // 显示数字卡片
+            const cardFront = numberCard.querySelector('.card-front');
+            cardFront.innerHTML = `<span>${gameState.currentNumber}</span>`;
+            
+            // 重置卡片状态
+            numberCard.classList.remove('flipped');
+            
+            // 启用卡片点击
+            numberCard.style.pointerEvents = 'auto';
+            
+            // 显示卡片
+            numberCard.style.display = 'block';
+            
+            // 添加动画效果
+            numberCard.animate([
+                { transform: 'scale(0.8)', opacity: 0 },
+                { transform: 'scale(1.2)', opacity: 1 },
+                { transform: 'scale(1)', opacity: 1 }
+            ], {
+                duration: 500,
+                easing: 'ease-out'
+            });
+            
+            // 更新游戏状态
+            gameStatus.textContent = "数字已抽取";
+        }
+        
+        // 显示结果图片
+        function showResult() {
+            if (!gameState.currentNumber || gameState.sequence.length === 0) return;
+            
+            // 计算序列位置（从0开始）
+            const position = (gameState.currentNumber - 1) % gameState.selectedImages.length;
+            const itemId = gameState.sequence[position];
+            const itemData = cultureData.find(item => item.id === itemId);
+            
+            // 设置结果图片信息
+            resultImage.src = itemData.img;
+            resultName.textContent = itemData.name;
+            
+            // 设置了解更多按钮链接
+            learnMoreBtn.onclick = () => {
+                window.open(itemData.link, '_blank');
+            };
+            
+            // 翻转卡片显示结果
+            numberCard.classList.add('flipped');
+            
+            // 更新游戏状态
+            gameStatus.textContent = "结果已展示";
+        }
+        
+        // 重置游戏
+        function resetGame() {
+            // 重置游戏状态
+            gameState.selectedImages = [];
+            gameState.sequence = [];
+            gameState.currentNumber = null;
+            gameState.repetitionCount = 0;
+            
+            // 重置UI
+            document.querySelectorAll('.image-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            sequenceContainer.innerHTML = '<p class="empty-state">请选择至少3张图片并点击"生成序列"按钮</p>';
+            numberCard.classList.remove('flipped');
+            numberCard.style.display = 'none';
+            
+            generateSequenceBtn.disabled = true;
+            drawNumberBtn.disabled = true;
+            
+            selectedCount.textContent = '0';
+            imageCount.textContent = '0';
+            repetitionCount.textContent = '0';
+            progressBar.style.width = '0%';
+            gameStatus.textContent = "准备中";
+        }
+        
+        // 事件监听
+        generateSequenceBtn.addEventListener('click', generateSequence);
+        drawNumberBtn.addEventListener('click', drawNumber);
+        resetBtn.addEventListener('click', resetGame);
+        numberCard.addEventListener('click', showResult);
+        
+        // 初始化游戏
+        window.addEventListener('DOMContentLoaded', () => {
+            initImageSelection();
+        });
+    </script>
+</body>
+</html>
